@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Quality Monitoring System – Project Report | TDPCL</title>
+  <meta name="description" content="TDPCL Academic Project Report – Air Quality Monitoring System by Ananya A (24BTREC015). IoT-based real-time air quality monitoring with ESP32.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-particles"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <img src="logo.png" alt="AirGuard Logo">
+    <div>
+      <div class="nav-logo-text">AirGuard</div>
+      <div class="nav-logo-sub">TDPCL Project</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Report</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html"><button class="btn-nav">Get Started</button></a>
+  </div>
+</nav>
+
+<!-- PAGE 1 CONTENT -->
+<div class="page">
+
+  <!-- ===== HERO ===== -->
+  <section class="report-hero">
+    <div>
+      <img src="logo.png" alt="AirGuard Logo" class="report-hero-logo">
+      <div class="report-badge"><i class="fa-solid fa-graduation-cap"></i> TDPCL Academic Project — 2024</div>
+      <h1>AIR QUALITY<br>MONITORING SYSTEM</h1>
+      <p class="report-hero-sub">Real-time pollution tracking powered by IoT &amp; ESP32 microcontroller</p>
+
+      <!-- Author Card -->
+      <div class="report-author-card">
+        <div class="author-avatar">A</div>
+        <div class="author-info">
+          <div class="name">Ananya A</div>
+          <div class="roll">24BTREC015</div>
+        </div>
+        <div style="width:1px;height:36px;background:rgba(255,255,255,0.1);margin:0 8px;"></div>
+        <div class="author-info">
+          <div class="name" style="font-size:14px;color:rgba(255,255,255,0.65);">Submitted to</div>
+          <div class="roll">TDPCL Department</div>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;">
+        <a href="login.html"><button class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Open App</button></a>
+        <button class="btn btn-outline" onclick="document.getElementById('abstract').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-file-lines"></i> Read Report</button>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="report-content">
+    <div class="stats-row reveal">
+      <div class="stat-card">
+        <div class="stat-number" data-target="7">0</div>
+        <div class="stat-label">Hardware Components</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="4">0</div>
+        <div class="stat-label">Key Objectives</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="24">0</div>
+        <div class="stat-label">Hours Real-time Data</div>
+      </div>
+    </div>
+
+    <!-- ===== ABSTRACT ===== -->
+    <section class="report-section reveal" id="abstract">
+      <div class="report-section-header">
+        <div class="section-icon"><i class="fa-solid fa-scroll"></i></div>
+        <h2>01. <span>Abstract</span></h2>
+      </div>
+      <div class="report-text">
+        Air pollution is a growing concern with significant impacts on environmental sustainability and public health.
+        This project presents an <strong style="color:var(--teal)">Air Quality Monitoring System</strong> that integrates engineering,
+        environmental science, and data analytics to provide real-time air quality data and actionable insights.
+        The system monitors pollution levels using sensor-based hardware and displays results through an interactive
+        digital platform, enabling users to understand air quality conditions and respond proactively.
+      </div>
+    </section>
+
+    <!-- ===== INTRODUCTION ===== -->
+    <section class="report-section reveal">
+      <div class="report-section-header">
+        <div class="section-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h2>02. <span>Introduction</span></h2>
+      </div>
+      <div class="report-text">
+        This project adopts a <strong style="color:var(--teal)">transdisciplinary approach</strong> by combining engineering, environmental
+        science, and data analytics. It integrates hardware components such as sensors and microcontrollers with software
+        systems for real-time data processing and visualization. The platform interprets air quality parameters and
+        highlights their public health implications, promoting awareness and informed decision-making.
+        <br><br>
+        The system leverages IoT connectivity via the <strong style="color:var(--cyan)">ESP32 microcontroller</strong> to stream live sensor data
+        to a cloud-connected web dashboard. Users receive instant alerts when pollution levels cross safety thresholds,
+        with automated responses such as activating ventilation systems through relay switches.
+      </div>
+    </section>
+
+    <!-- ===== OBJECTIVES ===== -->
+    <section class="report-section reveal">
+      <div class="report-section-header">
+        <div class="section-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h2>03. <span>Objectives</span></h2>
+      </div>
+      <div class="objectives-grid">
+        <div class="obj-item">
+          <div class="obj-num">1</div>
+          <div class="obj-text">Design and develop a <strong>low-cost air quality monitoring device</strong> accessible for home and school use</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">2</div>
+          <div class="obj-text"><strong>Integrate sensors</strong> for detecting pollutant levels including particulate matter and gas concentrations</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">3</div>
+          <div class="obj-text">Develop a platform for <strong>real-time data visualization</strong> with interactive charts and AQI indicators</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">4</div>
+          <div class="obj-text">Provide <strong>actionable insights</strong> for improving air quality awareness and proactive health decisions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HARDWARE COMPONENTS ===== -->
+    <section class="report-section reveal">
+      <div class="report-section-header">
+        <div class="section-icon"><i class="fa-solid fa-microchip"></i></div>
+        <h2>04. <span>System Components</span></h2>
+      </div>
+      <div style="margin-bottom:14px;">
+        <span class="section-badge"><i class="fa-solid fa-wrench"></i> Hardware</span>
+      </div>
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-icon">🧠</div>
+          <div class="hw-name">ESP32 Microcontroller</div>
+          <div class="hw-desc">Wi-Fi & Bluetooth enabled MCU for IoT connectivity</div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">🖥️</div>
+          <div class="hw-name">I²C 16×2 LCD Display</div>
+          <div class="hw-desc">Real-time data display on-device</div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">🎛️</div>
+          <div class="hw-name">Potentiometer (10 kΩ)</div>
+          <div class="hw-desc">LCD contrast & manual input control</div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">🔔</div>
+          <div class="hw-name">Piezo Buzzer</div>
+          <div class="hw-desc">Audible alert when AQI exceeds threshold</div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">🔌</div>
+          <div class="hw-name">Relay Switch</div>
+          <div class="hw-desc">Automated ventilation control</div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">💡</div>
+          <div class="hw-name">LEDs (Green / Yellow / Red)</div>
+          <div class="hw-desc">Visual AQI level indicators</div>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">🔗</div>
+          <div class="hw-name">Connecting Wires</div>
+          <div class="hw-desc">Component integration wiring</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOFTWARE PLATFORM ===== -->
+    <section class="report-section reveal">
+      <div class="report-section-header">
+        <div class="section-icon"><i class="fa-solid fa-laptop-code"></i></div>
+        <h2>05. <span>Software Platform</span></h2>
+      </div>
+      <div class="report-text">
+        The software layer consists of an <strong style="color:var(--teal)">interactive web dashboard</strong> built with HTML5, CSS3, and JavaScript.
+        It communicates with the ESP32 hardware over Wi-Fi using a backend REST API. Key features include:
+        <ul style="margin-top:14px;padding-left:20px;line-height:2;">
+          <li>🌐 Real-time AQI data updates every 5 seconds</li>
+          <li>📊 Interactive 24-hour trend charts with Chart.js</li>
+          <li>🚨 Threshold-based alert system with buzzer and relay control</li>
+          <li>👤 User authentication system with local data storage</li>
+          <li>📱 Responsive design for mobile, tablet, and desktop access</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONCLUSION / CALL TO ACTION ===== -->
+    <section class="report-section reveal" style="text-align:center;">
+      <div style="padding:50px 40px;border-radius:24px;background:linear-gradient(135deg,rgba(0,200,200,0.1),rgba(13,33,55,0.5));border:1px solid var(--border);">
+        <img src="logo.png" alt="logo" style="width:64px;margin:0 auto 20px;">
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:10px;">Ready to Experience AirGuard?</h3>
+        <p style="color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto 28px;font-size:17px;line-height:1.8;">
+          Create your account to access real-time air quality data, health insights, and automated alerts for a cleaner, healthier environment.
+        </p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="login.html"><button class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Create Account</button></a>
+          <a href="dashboard.html"><button class="btn btn-outline"><i class="fa-solid fa-gauge-high"></i> View Dashboard</button></a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end report-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="logo.png" alt="logo">
+      <div class="footer-logo-text">AirGuard</div>
+    </div>
+    <p>TDPCL Academic Project &bull; Air Quality Monitoring System &bull; Ananya A (24BTREC015) &bull; 2024</p>
+  </footer>
+
+</div><!-- end page -->
+
+<script>
+// === Scroll Reveal ===
+const revealEls = document.querySelectorAll('.reveal, .reveal-left');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// === Animated Counters ===
+const counters = document.querySelectorAll('[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = Math.ceil(target / 40);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current;
+      }, 40);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+</script>
+
+</body>
+</html>

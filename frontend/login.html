@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – AirGuard Air Quality Monitor</title>
+  <meta name="description" content="Login or register to access AirGuard – your personal Air Quality Monitoring dashboard powered by IoT and ESP32.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-particles"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <img src="logo.png" alt="AirGuard Logo">
+    <div>
+      <div class="nav-logo-text">AirGuard</div>
+      <div class="nav-logo-sub">TDPCL Project</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Report</a></li>
+    <li><a href="login.html" class="active">Login</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="index.html"><button class="btn-nav">View Report</button></a>
+  </div>
+</nav>
+
+<!-- PAGE 2: LOGIN -->
+<div class="page login-page">
+  <div class="login-container glass">
+
+    <!-- LEFT PANEL: Info + Quote -->
+    <div class="login-left">
+      <img src="logo.png" alt="Logo" class="brand-logo">
+      <h2>AirGuard<br>Monitoring System</h2>
+      <p>
+        Monitor real-time air quality data, control ventilation, and get health alerts — 
+        all from your personal dashboard powered by ESP32 IoT hardware and smart analytics.
+      </p>
+      <!-- Mini Project Abstract -->
+      <div style="margin-bottom:24px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+        <div style="font-size:13px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;">About This Project</div>
+        <p style="font-size:16px;color:rgba(255,255,255,0.72);line-height:1.8;margin:0;">
+          An IoT-based Air Quality Monitoring System that integrates engineering, environmental science, 
+          and data analytics to deliver real-time pollution tracking and automated safety responses.
+        </p>
+      </div>
+      <!-- Quote -->
+      <div class="quote-box">
+        "The environment is not inherited from our ancestors — it is borrowed from our children."
+        <span>— Ancient Ecological Proverb</span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Auth Forms -->
+    <div class="login-right">
+      <div style="margin-bottom:24px;">
+        <h3 style="font-size:24px;font-weight:800;margin-bottom:6px;">Welcome Back 👋</h3>
+        <p style="font-size:15px;color:rgba(255,255,255,0.55);">Sign in or create an account to access AirGuard</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </button>
+      </div>
+
+      <!-- === LOGIN FORM === -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+            <button type="button" onclick="togglePass('login-pass','eye-login')" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;">
+              <i class="fa-solid fa-eye" id="eye-login"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+        <div class="form-msg" id="login-msg"></div>
+      </form>
+
+      <!-- === REGISTER FORM === -->
+      <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input type="text" id="reg-name" class="form-control" placeholder="Your full name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="reg-pass" class="form-control" placeholder="Min. 6 characters" required minlength="6">
+            <button type="button" onclick="togglePass('reg-pass','eye-reg')" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;">
+              <i class="fa-solid fa-eye" id="eye-reg"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Password Strength Meter -->
+        <div style="margin-top:-10px;margin-bottom:14px;">
+          <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;">
+            <div id="strength-bar" style="height:100%;width:0%;border-radius:4px;transition:all 0.3s;"></div>
+          </div>
+          <div id="strength-text" style="font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px;"></div>
+        </div>
+        <div class="form-group terms-row">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I understand this app collects air quality data for environmental monitoring purposes.</label>
+        </div>
+        <button type="submit" class="login-btn">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+        <div class="form-msg" id="register-msg"></div>
+      </form>
+
+      <!-- Social hint -->
+      <p style="text-align:center;font-size:14px;color:rgba(255,255,255,0.4);margin-top:20px;">
+        Your data is stored securely on your device &bull; No cloud sync required
+      </p>
+    </div><!-- end login-right -->
+
+  </div><!-- end login-container -->
+</div><!-- end page -->
+
+<script>
+/* ============================================================
+   USER DATABASE using LocalStorage
+   ============================================================ */
+const DB_KEY = 'airguard_users';
+const SESSION_KEY = 'airguard_session';
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+}
+function saveUsers(users) {
+  localStorage.setItem(DB_KEY, JSON.stringify(users));
+}
+function setSession(user) {
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ name: user.name, email: user.email, loginTime: Date.now() }));
+}
+
+/* Tab Switch */
+function switchTab(tab) {
+  const loginForm = document.getElementById('login-form');
+  const regForm = document.getElementById('register-form');
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  loginForm.style.display = tab === 'login' ? 'block' : 'none';
+  regForm.style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('login-msg').textContent = '';
+  document.getElementById('register-msg').textContent = '';
+  const h3 = document.querySelector('.login-right h3');
+  h3.textContent = tab === 'login' ? 'Welcome Back 👋' : 'Join AirGuard 🌿';
+}
+
+/* Toggle password visibility */
+function togglePass(inputId, iconId) {
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if (input.type === 'password') {
+    input.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    input.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+}
+
+/* Password strength */
+document.getElementById('reg-pass').addEventListener('input', function() {
+  const val = this.value;
+  const bar = document.getElementById('strength-bar');
+  const txt = document.getElementById('strength-text');
+  const checks = [val.length >= 6, /[A-Z]/.test(val), /[0-9]/.test(val), /[^a-zA-Z0-9]/.test(val)];
+  const score = checks.filter(Boolean).length;
+  const levels = [
+    { color: '#ff5252', label: 'Too Weak', pct: '25%' },
+    { color: '#ffca28', label: 'Weak', pct: '50%' },
+    { color: '#00c8c8', label: 'Good', pct: '75%' },
+    { color: '#00e676', label: 'Strong 💪', pct: '100%' },
+  ];
+  if (val.length === 0) { bar.style.width = '0%'; txt.textContent = ''; return; }
+  const lv = levels[score - 1] || levels[0];
+  bar.style.width = lv.pct; bar.style.background = lv.color;
+  txt.textContent = lv.label; txt.style.color = lv.color;
+});
+
+/* LOGIN Handler */
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const msg = document.getElementById('login-msg');
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === btoa(pass));
+  if (user) {
+    setSession(user);
+    msg.textContent = '✅ Login successful! Redirecting...';
+    msg.className = 'form-msg success';
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+  } else {
+    msg.textContent = '❌ Invalid email or password. Please try again.';
+    msg.className = 'form-msg error';
+    shakeForm('login-form');
+  }
+}
+
+/* REGISTER Handler */
+function handleRegister(e) {
+  e.preventDefault();
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass  = document.getElementById('reg-pass').value;
+  const msg   = document.getElementById('register-msg');
+  const users = getUsers();
+  if (users.find(u => u.email === email)) {
+    msg.textContent = '❌ An account with this email already exists.';
+    msg.className = 'form-msg error'; return;
+  }
+  users.push({ name, email, password: btoa(pass), createdAt: Date.now() });
+  saveUsers(users);
+  setSession({ name, email });
+  msg.textContent = '🎉 Account created! Redirecting to dashboard...';
+  msg.className = 'form-msg success';
+  setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+}
+
+/* Shake animation on wrong login */
+function shakeForm(id) {
+  const form = document.getElementById(id);
+  form.style.animation = 'shake 0.4s ease';
+  setTimeout(() => { form.style.animation = ''; }, 400);
+}
+
+/* If already logged in, go to dashboard */
+if (localStorage.getItem(SESSION_KEY)) {
+  window.location.href = 'dashboard.html';
+}
+</script>
+
+<style>
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)}
+}
+</style>
+
+</body>
+</html>

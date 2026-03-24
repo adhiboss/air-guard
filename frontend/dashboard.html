@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – AirGuard Air Quality Monitor</title>
+  <meta name="description" content="AirGuard Dashboard – Monitor real-time air quality, check AQI levels, and get health tips for a cleaner home environment.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-particles"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <img src="logo.png" alt="AirGuard Logo">
+    <div>
+      <div class="nav-logo-text">AirGuard</div>
+      <div class="nav-logo-sub">TDPCL Project</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Report</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav" id="logout-btn" onclick="handleLogout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE 3: DASHBOARD -->
+<div class="page dashboard-page">
+
+  <!-- ===== WELCOME HERO ===== -->
+  <section class="welcome-hero">
+    <div class="welcome-grid">
+      <div>
+        <div class="welcome-badge"><i class="fa-solid fa-circle"></i> System Online</div>
+        <h1>Welcome, <span id="user-name">User</span>! 🌿</h1>
+        <p>
+          Your personal air quality monitoring hub is ready. Track pollution levels in your home,
+          get health insights, and stay informed — all powered by our ESP32 IoT hardware and smart analytics engine.
+        </p>
+        <div class="welcome-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('aqi-section').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-gauge-high"></i> Check AQI
+          </button>
+          <button class="btn btn-outline" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-book-open"></i> How It Works
+          </button>
+          <button class="btn btn-ghost" onclick="document.getElementById('progress-section').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-timeline"></i> Our Progress
+          </button>
+        </div>
+      </div>
+      <div class="time-card glass">
+        <div class="time-display" id="live-time">--:--</div>
+        <div class="time-date" id="live-date">Loading...</div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:13px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Session</div>
+          <div style="font-size:15px;color:var(--teal);font-weight:600;" id="session-info">Active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <div class="dashboard-main">
+
+    <section class="dash-section reveal" id="how-section">
+      <div class="dash-section-label">Getting Started</div>
+      <h2>How <span>AirGuard</span> Works in Your Home</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-step-num">01</div>
+          <h4>Connect Hardware</h4>
+          <p>Set up the ESP32 microcontroller with sensors in the room you want to monitor. Plug in and power on the device.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step-num">02</div>
+          <h4>Wi-Fi Pairing</h4>
+          <p>The ESP32 connects to your home Wi-Fi network to stream real-time sensor data to the cloud backend server.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step-num">03</div>
+          <h4>Live Monitoring</h4>
+          <p>Open this dashboard to view real-time AQI, gas levels, and air quality status. Data refreshes every 5 seconds.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step-num">04</div>
+          <h4>Smart Alerts</h4>
+          <p>When pollution crosses safe thresholds, the buzzer sounds, LEDs change color, and the relay activates ventilation automatically.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step-num">05</div>
+          <h4>Track Trends</h4>
+          <p>Review historical air quality data via 24-hour charts to understand pollution patterns throughout the day.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step-num">06</div>
+          <h4>Stay Healthy</h4>
+          <p>Use the insights and health tips to make informed decisions — open windows, use purifiers, or avoid outdoor exposure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HEALTH TIPS ===== -->
+    <section class="dash-section reveal">
+      <div class="dash-section-label">Health & Wellness</div>
+      <h2>Tips for <span>Better Air</span> at Home</h2>
+      <div class="health-grid">
+        <div class="health-card">
+          <div class="health-icon">🌱</div>
+          <div>
+            <h4>Indoor Plants</h4>
+            <p>Snake plants, spider plants, and peace lilies naturally filter harmful pollutants from indoor air.</p>
+          </div>
+        </div>
+        <div class="health-card">
+          <div class="health-icon">🪟</div>
+          <div>
+            <h4>Ventilation</h4>
+            <p>Open windows for 15-20 minutes daily when outdoor AQI is below 100 to circulate fresh air inside.</p>
+          </div>
+        </div>
+        <div class="health-card">
+          <div class="health-icon">🚫</div>
+          <div>
+            <h4>Avoid Smoke</h4>
+            <p>Never smoke indoors. Avoid burning incense or candles in enclosed, poorly ventilated rooms.</p>
+          </div>
+        </div>
+        <div class="health-card">
+          <div class="health-icon">💧</div>
+          <div>
+            <h4>Humidity Control</h4>
+            <p>Keep humidity between 30-50%. Use dehumidifiers to prevent mold growth and dust mite proliferation.</p>
+          </div>
+        </div>
+        <div class="health-card">
+          <div class="health-icon">🧹</div>
+          <div>
+            <h4>Regular Cleaning</h4>
+            <p>Vacuum and dust weekly. Use damp cloths to trap fine particles rather than spreading them into the air.</p>
+          </div>
+        </div>
+        <div class="health-card">
+          <div class="health-icon">😷</div>
+          <div>
+            <h4>Mask Outdoors</h4>
+            <p>Wear N95 masks when AQI exceeds 150. Avoid morning jogs near high-traffic roads during peak pollution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AQI CHECKER (Waiting for Hardware) ===== -->
+    <section class="dash-section reveal" id="aqi-section">
+      <div class="dash-section-label">Real-Time Monitor</div>
+      <h2>Check <span>AQI Level</span></h2>
+
+      <div class="aqi-checker glass">
+        <div class="aqi-big-display" id="aqi-display">
+          <div class="aqi-value-big" id="aqi-value">--</div>
+          <div class="aqi-unit">AQI</div>
+        </div>
+
+        <h3 id="aqi-status-text">Waiting for Hardware Connection</h3>
+        <p id="aqi-desc">
+          Connect your ESP32 device to start receiving real-time air quality data. 
+          The AQI meter will display live readings once the hardware sensors are online and streaming data.
+        </p>
+
+        <!-- Hardware Connection Status -->
+        <div class="hw-status-row">
+          <div class="hw-status-chip">
+            <div class="hw-dot offline" id="hw-dot-esp"></div>
+            ESP32 Microcontroller
+          </div>
+          <div class="hw-status-chip">
+            <div class="hw-dot offline" id="hw-dot-sensor"></div>
+            Air Quality Sensor
+          </div>
+          <div class="hw-status-chip">
+            <div class="hw-dot offline" id="hw-dot-wifi"></div>
+            Wi-Fi Connection
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-connect" onclick="simulateConnect()">
+          <i class="fa-solid fa-plug"></i> Check Hardware Status
+        </button>
+
+        <!-- AQI Scale Legend -->
+        <div class="aqi-scale">
+          <div class="aqi-scale-item" style="background:rgba(0,230,118,0.15);color:#00e676;">0-50 Good</div>
+          <div class="aqi-scale-item" style="background:rgba(255,202,40,0.15);color:#ffca28;">51-100 Moderate</div>
+          <div class="aqi-scale-item" style="background:rgba(255,152,0,0.15);color:#ff9800;">101-150 Unhealthy*</div>
+          <div class="aqi-scale-item" style="background:rgba(255,82,82,0.15);color:#ff5252;">151-200 Unhealthy</div>
+          <div class="aqi-scale-item" style="background:rgba(156,39,176,0.15);color:#ce93d8;">201-300 Very Unhealthy</div>
+          <div class="aqi-scale-item" style="background:rgba(121,85,72,0.15);color:#bcaaa4;">301+ Hazardous</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end dashboard-main -->
+
+  <!-- ===== PROJECT PROGRESS TIMELINE ===== -->
+  <section class="progress-section reveal" id="progress-section">
+    <div class="dash-section-label">Our Journey</div>
+    <h2 style="font-size:28px;font-weight:800;margin-bottom:32px;">What We've <span style="color:var(--teal);">Done So Far</span></h2>
+
+    <div class="progress-timeline">
+      <!-- Done -->
+      <div class="timeline-item">
+        <div class="timeline-dot"><i class="fa-solid fa-check" style="font-size:9px;"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-tag tag-done">✅ Completed</div>
+          <h4>Project Research &amp; Planning</h4>
+          <p>Studied air pollution impacts, reviewed IoT monitoring approaches, defined project scope, identified hardware requirements and sensor specifications.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><i class="fa-solid fa-check" style="font-size:9px;"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-tag tag-done">✅ Completed</div>
+          <h4>Hardware Procurement &amp; Assembly</h4>
+          <p>Procured ESP32, I²C LCD, buzzer, relay, LEDs, potentiometer and connecting wires. Assembled the circuit on a breadboard with all sensor integrations.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><i class="fa-solid fa-check" style="font-size:9px;"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-tag tag-done">✅ Completed</div>
+          <h4>ESP32 Firmware Development</h4>
+          <p>Programmed the ESP32 using Arduino IDE — sensor reading, Wi-Fi connectivity, REST API integration, relay control logic, buzzer alert thresholds, and LED status indicators.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><i class="fa-solid fa-check" style="font-size:9px;"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-tag tag-done">✅ Completed</div>
+          <h4>Backend Server Setup</h4>
+          <p>Built a Flask-based REST API server to receive sensor data from ESP32, store readings, and serve real-time data to the web frontend dashboard.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><i class="fa-solid fa-check" style="font-size:9px;"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-tag tag-done">✅ Completed</div>
+          <h4>Frontend Web Application</h4>
+          <p>Designed and developed a multi-page responsive web app with project report, user authentication, real-time dashboard, AQI charts, and health tips.</p>
+        </div>
+      </div>
+
+      <!-- In Progress -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--teal);animation:pulse 2s ease infinite;">
+          <i class="fa-solid fa-spinner" style="font-size:9px;animation:spin 1s linear infinite;"></i>
+        </div>
+        <div class="timeline-card" style="border-color:rgba(0,200,200,0.3);">
+          <div class="timeline-tag tag-inprogress">🔄 In Progress</div>
+          <h4>Hardware-Software Integration Testing</h4>
+          <p>Testing the end-to-end flow from ESP32 sensor readings → backend API → frontend dashboard display. Calibrating sensor values and alert thresholds.</p>
+        </div>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="timeline-item pending">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-tag tag-upcoming">📋 Upcoming</div>
+          <h4>Final Demo &amp; Documentation</h4>
+          <p>Prepare project demonstration for academic evaluation. Compile final documentation, user guide, and project report for TDPCL submission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="logo.png" alt="logo">
+      <div class="footer-logo-text">AirGuard</div>
+    </div>
+    <p>TDPCL Academic Project &bull; Air Quality Monitoring System &bull; Ananya A (24BTREC015) &bull; 2024</p>
+  </footer>
+
+</div><!-- end page -->
+
+<script>
+/* ============================================================
+   SESSION MANAGEMENT
+   ============================================================ */
+const SESSION_KEY = 'airguard_session';
+
+function getSession() {
+  const data = localStorage.getItem(SESSION_KEY);
+  return data ? JSON.parse(data) : null;
+}
+
+// Redirect to login if not authenticated
+const session = getSession();
+if (!session) {
+  window.location.href = 'login.html';
+} else {
+  document.getElementById('user-name').textContent = session.name.split(' ')[0];
+}
+
+function handleLogout() {
+  localStorage.removeItem(SESSION_KEY);
+  window.location.href = 'login.html';
+}
+
+/* ============================================================
+   LIVE CLOCK
+   ============================================================ */
+function updateClock() {
+  const now = new Date();
+  const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+  const date = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('live-time').textContent = time;
+  document.getElementById('live-date').textContent = date;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+/* ============================================================
+   SIMULATE HARDWARE CHECK
+   ============================================================ */
+function simulateConnect() {
+  const btn = document.getElementById('btn-connect');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Scanning...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById('aqi-status-text').textContent = 'Hardware Not Detected';
+    document.getElementById('aqi-desc').textContent =
+      'No ESP32 device found on the network. Please ensure your hardware is powered on, connected to Wi-Fi, and on the same network as this device. Try again after checking connections.';
+    btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Retry Connection';
+    btn.disabled = false;
+  }, 2500);
+}
+</script>
+
+<style>
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,200,200,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(0,200,200,0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+</body>
+</html>
